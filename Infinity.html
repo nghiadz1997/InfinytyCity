@@ -7,8 +7,8 @@
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
     
+    <!-- Lưu ý: Script cấu hình Tailwind phải nằm TRƯỚC script tải CDN của Tailwind -->
     <script>
         tailwind.config = {
             theme: {
@@ -32,6 +32,8 @@
             }
         }
     </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
     <style>
         body {
             background-color: #0f172a;
@@ -94,10 +96,10 @@
                 <i class="fa-solid fa-crosshairs"></i> <span class="hidden sm:inline">Luật</span> Giao Tranh
             </button>
             <button id="btn-pd" onclick="switchTab('pd')" class="w-full px-4 py-3 rounded-lg font-bold text-sm md:text-base transition-all duration-200 bg-dark-card border border-dark-border text-slate-300 hover:text-white hover:border-blue-500 flex items-center justify-center gap-2">
-                <i class="fa-solid fa-shield-halved"></i> Luật UPD INFINYTY
+                <i class="fa-solid fa-shield-halved"></i> Luật Cảnh Sát
             </button>
             <button id="btn-ems" onclick="switchTab('ems')" class="w-full px-4 py-3 rounded-lg font-bold text-sm md:text-base transition-all duration-200 bg-dark-card border border-dark-border text-slate-300 hover:text-white hover:border-red-500 flex items-center justify-center gap-2">
-                <i class="fa-solid fa-truck-medical"></i> Luật EMS INFINITY
+                <i class="fa-solid fa-truck-medical"></i> Luật Y Tế
             </button>
         </div>
 
