@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bộ Luật Infinity City</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#fde047', // yellow-300
+                            DEFAULT: '#eab308', // yellow-500
+                            dark: '#a16207', // yellow-800
+                        },
+                        dark: {
+                            bg: '#0f172a', // slate-900
+                            card: '#1e293b', // slate-800
+                            border: '#334155', // slate-700
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #cbd5e1;
+            /* Custom Scrollbar */
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #eab308; 
+        }
+        .tab-content {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .rule-card:hover {
+            border-color: #eab308;
+            box-shadow: 0 4px 20px rgba(234, 179, 8, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen relative pb-20">
+
+    <!-- Background Effect -->
+    <div class="fixed inset-0 z-0 pointer-events-none opacity-20">
+        <div class="absolute top-0 left-1/2 w-[1000px] h-[500px] bg-brand -translate-x-1/2 rounded-full blur-[120px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+        
+        <header class="text-center mb-10">
+            <!-- Central Logo -->
+            <div class="relative inline-block mb-6 group">
+                <div class="absolute inset-0 bg-brand rounded-full blur-md opacity-50 group-hover:opacity-75 transition duration-500"></div>
+                <img src="./Img/infinyty.png" alt="Infinity City Logo" class="relative rounded-full border-4 border-brand shadow-2xl w-32 h-32 md:w-40 md:h-40 object-cover z-10 transition-transform duration-300 group-hover:scale-105">
+            </div>
+            
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight uppercase">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-light via-brand to-yellow-600">Infinity City</span>
+            </h1>
+            <p class="mt-3 text-slate-400 text-sm md:text-base font-medium tracking-wide">BỘ LUẬT CHÍNH THỨC DÀNH CHO CƯ DÂN & BAN NGÀNH</p>
+        </header>
+
+        <div class="grid grid-cols-2 lg:flex lg:flex-row justify-center items-center gap-3 md:gap-4 mb-12 border-b border-dark-border pb-6">
+            <button id="btn-city" onclick="switchTab('city')" class="w-full px-4 py-3 rounded-lg font-bold text-sm md:text-base transition-all duration-200 bg-brand text-dark-bg shadow-[0_0_15px_rgba(234,179,8,0.4)] hover:bg-yellow-400 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-building-columns"></i> <span class="hidden sm:inline">Luật</span> Thành Phố
+            </button>
+            <button id="btn-combat" onclick="switchTab('combat')" class="w-full px-4 py-3 rounded-lg font-bold text-sm md:text-base transition-all duration-200 bg-dark-card border border-dark-border text-slate-300 hover:text-white hover:border-brand flex items-center justify-center gap-2">
+                <i class="fa-solid fa-crosshairs"></i> <span class="hidden sm:inline">Luật</span> Giao Tranh
+            </button>
+            <button id="btn-pd" onclick="switchTab('pd')" class="w-full px-4 py-3 rounded-lg font-bold text-sm md:text-base transition-all duration-200 bg-dark-card border border-dark-border text-slate-300 hover:text-white hover:border-blue-500 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-shield-halved"></i> Luật UPD INFINYTY
+            </button>
+            <button id="btn-ems" onclick="switchTab('ems')" class="w-full px-4 py-3 rounded-lg font-bold text-sm md:text-base transition-all duration-200 bg-dark-card border border-dark-border text-slate-300 hover:text-white hover:border-red-500 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-truck-medical"></i> Luật EMS INFINITY
+            </button>
+        </div>
+
+        <main id="content-city" class="tab-content block">
+            <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                <i class="fa-solid fa-scale-balanced text-brand"></i> ĐIỀU KHOẢN VÀ LUẬT THÀNH PHỐ
+            </h2>
+
+            <div class="space-y-6">
+                <!-- Điều 1 -->
+                <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6 transition-all duration-300">
+                    <h3 class="text-xl font-bold text-brand mb-4 border-b border-dark-border pb-2">1. Điều Khoản RolePlay</h3>
+                    <ul class="space-y-3 text-slate-300 text-sm md:text-base leading-relaxed">
+                        <li><span class="text-white font-semibold">1.1 Nhập vai:</span> Diễn xuất hoặc biểu diễn như một người bình thường trong trò chơi (ví dụ: hành động như một dân thường, xã hội đen, người Kinh, người Tày, người H'mông, người Tàu,. v.v.).</li>
+                        <li><span class="text-white font-semibold">1.2 In Character (IC):</span> In Character người chơi điều khiển nhân vật nhập vai, hành động và lời nói giống như ngoài đời, chịu trách nhiệm về mọi hành vi của bản thân.</li>
+                        <li><span class="text-white font-semibold">1.3 Out Of Character (OOC):</span> Ngoài nhập vai nhân vật là khi người chơi với tư cách là người chơi đang nói hoặc thực hiện các hành động bên ngoài các hành động nhập vai nhân vật. Ví dụ như nói chuyện về các chủ đề không liên quan đến cách nhập vai nhân vật của người chơi.</li>
+                        <li><span class="text-white font-semibold">1.4 Nghiêm cấm sử dụng các chương trình VoIP:</span> như Teamspeak, Skype, Discord và Ventrilo… để giao tiếp IC nhằm mục đich lấy lợi thế trong khi chơi game.</li>
+                        <li><span class="text-white font-semibold text-red-400">1.5 Cấm Metagaming (MG):</span> Cấm dùng thông tin ngoài nhập vai nhân vật (OOC) áp dụng vào nhập vai nhân vật trong game (IC).<br>
+                        <span class="italic text-slate-400 ml-4 border-l-2 border-slate-600 pl-2 mt-1 block">Ví dụ vi phạm: Bạn đó ID bao nhiêu vậy?.- Đời thực không có ID. Gặp người nào đó lần đầu trong game mà đã biết và gọi tên,…</span></li>
+                        <li><span class="text-white font-semibold text-red-400">1.6 Cấm Powergaming (PG):</span> Powergaming có thể được định nghĩa là thực hiện các hành vi không giống với con người; ép buộc đóng vai người khác mà không cho họ một cơ hội công bằng; tạo ra những điều đã không xảy ra để bạn có thể hưởng lợi; nhập vai những thứ không thể theo kịch bản để bạn có thể giành được lợi thế không công bằng. Nhập vai những điều không thực tế sẽ không xảy ra trong thế giới thực và không cho phép người khác phản ứng với cách nhập vai của bạn.</li>
+                        <li><span class="text-white font-semibold text-red-400">1.7 Cấm Deathmatching (DM):</span> Không được phép giết người khác mà không có đủ lý do để nhập vai (Deathmatching).</li>
+                    </ul>
+                </div>
+
+                <!-- Điều 2 -->
+                <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6 transition-all duration-300">
+                    <h3 class="text-xl font-bold text-brand mb-4 border-b border-dark-border pb-2">2. NonRP</h3>
+                    <ul class="space-y-3 text-slate-300 text-sm md:text-base leading-relaxed">
+                        <li><span class="text-white font-semibold">2.1</span> Cấm làm những việc được coi là không đủ để được coi là nhập vai tiêu chuẩn tốt tùy thuộc vào tình huống hiện tại. ví dụ: chạy quanh hiện trường vụ án mà không có lý do, nhảy múa và la hét theo một cách quái đản trong một tình huống nghiêm trọng, không nhập vai nỗi sợ hãi một cách thích hợp trong các tình huống thực tế.</li>
+                        <li><span class="text-white font-semibold text-red-400">2.2 Cấm Revenge Killing (RK):</span> Đây là khi người chơi đã chết hoàn toàn "Quá thời gian chờ" (hoặc đã bị người chơi khác giết) hồi sinh và bắt đầu giết người / trả thù những người đã giết họ. Điều này không được phép.</li>
+                        <li><span class="text-white font-semibold text-red-400">2.3 Cấm Carraming:</span> Cấm sử dụng phương tiện để đâm vào người hoặc phương tiện.</li>
+                        <li><span class="text-white font-semibold">2.4 Khiêu khích:</span> người chơi có chủ đích gây khó chịu cho người khác.</li>
+                        <li><span class="text-white font-semibold">2.5</span> Cấm đăng thông tin buôn bán các điểm ẩn, đồ bẩn lên MXH (cả IC và OOC).</li>
+                        <li><span class="text-white font-semibold">2.6</span> Nghiêm cấm hành vi vừa vác xác vừa chạy xe, đi quá số ghế trên xe.</li>
+                    </ul>
+                </div>
+
+                <!-- Điều 3 -->
+                <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6 transition-all duration-300">
+                    <h3 class="text-xl font-bold text-brand mb-4 border-b border-dark-border pb-2">3. Luật Chung</h3>
+                    <ul class="space-y-3 text-slate-300 text-sm md:text-base leading-relaxed">
+                        <li><span class="text-white font-semibold">3.1</span> Người chơi buộc phải tạo nhân vật đúng với giới tính thực.</li>
+                        <li><span class="text-white font-semibold">3.2</span> Tài khoản được tạo là tài sản của bạn, tài khoản của người chơi không thể được chia sẻ hoặc mua bán. <span class="text-red-400 font-bold">(Ban Vĩnh Viễn)</span>.</li>
+                        <li><span class="text-white font-semibold">3.3</span> Người chơi phải chịu trách nhiệm với tài khoản của mình, Admin sẽ không chịu trách nhiệm liên quan đến tài khoản của người chơi.</li>
+                        <li><span class="text-white font-semibold">3.4</span> Khi người chơi mất quyền truy cập (vd: bị hack tài khoản,…), chúng tôi không có trách nhiệm cung cấp lại tài khoản cho người chơi.</li>
+                        <li><span class="text-white font-semibold text-red-400">3.5 Nghiêm cấm mọi hành vi gian lận.</span></li>
+                        <li><span class="text-white font-semibold">3.6</span> Nghiêm cấm một người sử dụng nhiều tài khoản. Ban vĩnh viễn các tài khoản phụ và ban 60 ngày đối với tài khoản chính.</li>
+                        <li><span class="text-white font-semibold">3.9</span> Chuyển tài sản làm quà tặng, có tổng số tiền vượt quá 1.000.000 USD phải khai báo cho TTC.</li>
+                        <li><span class="text-white font-semibold text-red-400">3.10</span> Nghiêm cấm tương tác giữa tài khoản chính của bạn và tài khoản thứ hai. Bất kỳ các hành vi chuyển nhượng tài sản hoặc tiền đều bị cấm <span class="text-red-400 font-bold">(Ban Vĩnh Viễn)</span>.</li>
+                        <li><span class="text-white font-semibold">3.11</span> Không sử dụng tên của người nổi tiếng hoặc các tên có liên quan đến thuần phong mỹ tục, chính trị và tên có liên quan đến đội ngũ Admin. (Khuyến cáo nên sử dụng tên thật). vd: Không sử dụng tên của những lãnh tụ, chính trị gia, người nổi tiếng,...</li>
+                        <li><span class="text-white font-semibold">3.12</span> Tất cả các giao dịch đều phải trung gian qua tòa thị chính nếu ai cố tình giao dịch không thông qua tòa thị chính sẽ bị thu hồi vật phẩm tiền bạc và dính 1 sẹo. Cố tình quá 3 sẹo sẽ bị ban vĩnh viễn.</li>
+                    </ul>
+                </div>
+
+                <!-- Điều 4, 5, 6 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6 transition-all duration-300">
+                        <h3 class="text-xl font-bold text-brand mb-4 border-b border-dark-border pb-2">4. Quy Tắc Giao Tiếp</h3>
+                        <ul class="space-y-3 text-slate-300 text-sm md:text-base leading-relaxed">
+                            <li><span class="text-white font-semibold">4.1</span> Điều đầu tiên bạn cần lịch sự với người khác hãy suy nghĩ trước khi đưa ra ý kiến của bản thân. Không cần thiết phải chửi bới lăng mạ người khác và đừng khiến mọi việc nghiêm trọng hơn bằng những lời lẽ đó.</li>
+                            <li><span class="text-white font-semibold">4.2</span> Không nhắc đến cha mẹ trong tất cả các cuộc đối thoại, nghiêm cấm xúc phạm cá nhân (OOC). <span class="text-red-400">| Ban 7 Ngày.</span></li>
+                            <li><span class="text-white font-semibold">4.3</span> Tất cả người chơi phải giao tiếp bằng tiếng Việt, không sử tiếng lóng. Các ngôn ngữ khác chỉ dùng ở chế độ riêng tư khi có sự đồng ý.</li>
+                            <li><span class="text-white font-semibold">4.4</span> Bắt buộc phải có Mic. Người chơi có 24h để khắc phục khi phát hiện không Mic nếu không sẽ bị ban 7 ngày.</li>
+                        </ul>
+                    </div>
+
+                    <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6 transition-all duration-300">
+                        <h3 class="text-xl font-bold text-brand mb-4 border-b border-dark-border pb-2">5 & 6. Bug/Hack & Admin</h3>
+                        <ul class="space-y-3 text-slate-300 text-sm md:text-base leading-relaxed">
+                            <li><span class="text-white font-semibold">5.1 & 5.2</span> Không sử dụng phần mềm thứ 3. Việc lợi dụng bug máy chủ tương đương với hack.</li>
+                            <li><span class="text-white font-semibold text-red-400">5.3 Lợi dụng bug game:</span> chuộc lợi cá nhân/tổ chức gây ảnh hưởng xấu <span class="text-red-400 font-bold">| (Ban Vĩnh Viễn).</span></li>
+                            <li><span class="text-white font-semibold">5.4</span> Phát hiện lỗi phải báo BQT ngay. Cố tình sử dụng => BAN VĨNH VIỄN.</li>
+                            <li><span class="text-white font-semibold">6.1</span> Làm việc với BQT phải cung cấp đủ bằng chứng (video/ảnh). Nếu không đồng ý, có thể khiếu nại lên Thị trưởng.</li>
+                            <li><span class="text-white font-semibold text-red-400">6.2</span> Nghiêm cấm xúc phạm chính quyền.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Điều 7 -->
+                <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6 transition-all duration-300">
+                    <h3 class="text-xl font-bold text-brand mb-4 border-b border-dark-border pb-2">7. Luật Chơi</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
+                        <ul class="space-y-3 text-slate-300 text-sm md:text-base leading-relaxed">
+                            <li><span class="text-white font-semibold">7.1</span> Nghiêm cấm dùng sai lệnh /me. Nếu cố tình vi phạm sẽ bị cảnh cáo/ban.</li>
+                            <li><span class="text-white font-semibold">7.2</span> Trong quá trình RP không được từ chối sơ cứu, rời trò chơi, AFK, lợi dụng lỗi xuyên tường.</li>
+                            <li><span class="text-white font-semibold">7.3</span> Bắt buộc sử dụng voice chat để giao tiếp.</li>
+                            <li><span class="text-white font-semibold">7.4</span> Nhân viên nhà nước không được chơi xấu (VD: Cớm bẩn) nếu không có tiểu sử RP. Lãnh đạo PD, EMS tuyệt đối không làm role bẩn.</li>
+                            <li><span class="text-white font-semibold text-red-400">7.5</span> Nghiêm cấm thực hiện hành vi phạm tội (giết, cướp,...) đối với nhân viên EMS ở bất kỳ đâu.</li>
+                            <li><span class="text-white font-semibold">7.6</span> Cướp phải có tối thiểu 3 người, không cướp liên tiếp 1 người 3 lần.</li>
+                            <li><span class="text-white font-semibold text-red-400">7.7</span> Cấm cứu người và cướp đồ khi đang trong tình huống.</li>
+                        </ul>
+                        <ul class="space-y-3 text-slate-300 text-sm md:text-base leading-relaxed">
+                            <li><span class="text-white font-semibold">7.8</span> Chết hoàn toàn (quá thời gian chờ) không được quay lại tình huống đó sau khi được EMS cứu.</li>
+                            <li><span class="text-white font-semibold">7.9 & 7.10</span> Hạn chế hành vi, lời nói vô đạo đức, quấy rối tình dục. Nạn nhân có quyền rời đi và báo cáo BQT xử lý.</li>
+                            <li><span class="text-white font-semibold text-red-400">7.11 Cấm mang IC sang OOC</span> (VD: chửi bới OOC vì xích mích IC). Vi phạm ban cả in-game lẫn Discord.</li>
+                            <li><span class="text-white font-semibold">7.12</span> Cấm quấy rối EMS khi làm nhiệm vụ <span class="text-red-400">| Ban lên đến 7 ngày.</span></li>
+                            <li><span class="text-white font-semibold text-blue-400">7.13 Giao tiếp trước khi tấn công (Ngoài thành phố):</span> Phải RP (yêu cầu giơ tay, xuống xe...) trước khi khống chế/làm tổn thương. Phải có vũ khí. Sau 1 phút không hợp tác có thể skip tình huống. RP câm điếc/1 chiều báo ngay BQT.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Điều 8 -->
+                <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6 transition-all duration-300">
+                    <h3 class="text-xl font-bold text-brand mb-4 border-b border-dark-border pb-2">8. Quy Tắc Kinh Tế</h3>
+                    <ul class="space-y-3 text-slate-300 text-sm md:text-base leading-relaxed">
+                        <li><span class="text-white font-semibold">8.1</span> Cư dân (bao gồm cả Ban Ngành) được phép sở hữu công ty, bất động sản.</li>
+                        <li><span class="text-white font-semibold">8.2</span> Doanh Nghiệp, cửa hàng phải đóng thuế tùy theo doanh thu/lợi nhuận do TTC tính toán.</li>
+                        <li><span class="text-white font-semibold">8.3</span> Giá cả trong thành phố được quyết định bởi TTC sau đó được quyết định bởi Cư dân.</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <main id="content-combat" class="tab-content hidden">
+            <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                <i class="fa-solid fa-khanda text-red-500"></i> LUẬT GIAO TRANH INFINITY CITY
+            </h2>
+
+            <div class="bg-dark-card border border-red-900/50 rounded-xl p-6 md:p-8 shadow-[0_0_30px_rgba(220,38,38,0.05)]">
+                <div class="space-y-4">
+                    
+                    <div class="flex items-start gap-4 p-3 hover:bg-slate-800/50 rounded-lg transition-colors">
+                        <div class="flex-shrink-0 w-8 h-8 rounded bg-red-500/10 text-red-400 flex items-center justify-center font-bold">1</div>
+                        <p class="text-slate-300 pt-1">Tất cả phương tiện phải được đỗ đúng khu vực quy định trước khi bắt đầu giao tranh.</p>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-3 hover:bg-slate-800/50 rounded-lg transition-colors">
+                        <div class="flex-shrink-0 w-8 h-8 rounded bg-red-500/10 text-red-400 flex items-center justify-center font-bold">2</div>
+                        <p class="text-slate-300 pt-1">Được phép sử dụng phương tiện để chặn đường di chuyển của đối phương.</p>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-3 hover:bg-slate-800/50 rounded-lg transition-colors border-l-2 border-red-500 bg-red-500/5">
+                        <div class="flex-shrink-0 w-8 h-8 rounded bg-red-500/20 text-red-400 flex items-center justify-center font-bold">3</div>
+                        <p class="text-white font-medium pt-1">Nghiêm cấm sử dụng menu F3 trong thời gian chiếm điểm.</p>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-3 hover:bg-slate-800/50 rounded-lg transition-colors">
+                        <div class="flex-shrink-0 w-8 h-8 rounded bg-red-500/10 text-red-400 flex items-center justify-center font-bold">4</div>
+                        <p class="text-slate-300 pt-1">Trước khi kết thúc giao tranh, không được sử dụng F4 để ping bác sĩ.</p>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-4 rounded-lg bg-slate-800 border border-slate-700">
+                        <div class="flex-shrink-0 w-8 h-8 rounded bg-red-500/10 text-red-400 flex items-center justify-center font-bold">5</div>
+                        <div class="w-full">
+                            <p class="text-white font-bold mb-2 text-red-400">Cấm CRM trong giao tranh. Nếu vi phạm sẽ bị xử phạt 2 sẹo.</p>
+                            <ul class="space-y-2 mt-2">
+                                <li class="flex items-center gap-2 text-green-400 text-sm"><i class="fa-solid fa-check w-4"></i> Được phép va chạm xe trong quá trình di chuyển đến điểm chiếm.</li>
+                                <li class="flex items-center gap-2 text-red-400 text-sm"><i class="fa-solid fa-xmark w-4"></i> Không được cố tình đâm trực tiếp vào người chơi.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-3 hover:bg-slate-800/50 rounded-lg transition-colors">
+                        <div class="flex-shrink-0 w-8 h-8 rounded bg-red-500/10 text-red-400 flex items-center justify-center font-bold">6</div>
+                        <p class="text-slate-300 pt-1">Những người không tham gia giao tranh hoặc đến sau khi giao tranh đã bắt đầu không được phép vào khu vực chiến đấu.</p>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-3 hover:bg-slate-800/50 rounded-lg transition-colors">
+                        <div class="flex-shrink-0 w-8 h-8 rounded bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold">7</div>
+                        <p class="text-slate-300 pt-1">Lực lượng <span class="text-blue-400 font-semibold">Cảnh sát (PD)</span> có quyền tham gia giao tranh bất cứ lúc nào. Tuy nhiên, khi điểm đã được chiếm thành công thì không được phép tiếp tục tham gia.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <div class="flex items-start gap-3 p-3 bg-slate-800/30 rounded border border-slate-700/50">
+                            <span class="text-red-500 font-bold mt-0.5">8.</span>
+                            <span class="text-slate-300 text-sm">Không được combat khi chưa vào khu vực chiếm điểm.</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-800/30 rounded border border-slate-700/50">
+                            <span class="text-red-500 font-bold mt-0.5">9.</span>
+                            <span class="text-slate-300 text-sm">Cấm rời khu vực rồi quay lại spam heal / reset máu để lợi dụng.</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-800/30 rounded border border-slate-700/50">
+                            <span class="text-red-500 font-bold mt-0.5">10.</span>
+                            <span class="text-slate-300 text-sm">Không được sử dụng bug map, leo vị trí không hợp lệ (nóc nhà, góc chết, xuyên tường).</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-800/30 rounded border border-slate-700/50">
+                            <span class="text-red-500 font-bold mt-0.5">11.</span>
+                            <span class="text-slate-300 text-sm">Khi đã bị hạ (gục), không được cung cấp thông tin cho đồng đội (meta).</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-800/30 rounded border border-slate-700/50">
+                            <span class="text-red-500 font-bold mt-0.5">12.</span>
+                            <span class="text-slate-300 text-sm">Không được log out / thoát tình huống để né giao tranh.</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-800/30 rounded border border-slate-700/50">
+                            <span class="text-red-500 font-bold mt-0.5">13.</span>
+                            <span class="text-slate-300 text-sm">Cấm sử dụng nhiều tài khoản (alt account) để tham gia giao tranh.</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-800/30 rounded border border-slate-700/50">
+                            <span class="text-red-500 font-bold mt-0.5">14.</span>
+                            <span class="text-slate-300 text-sm">Không được kéo dài thời gian bằng cách trốn tránh, câu giờ ngoài vùng.</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-800/30 rounded border border-slate-700/50 border-l-2 border-l-brand">
+                            <span class="text-brand font-bold mt-0.5">15.</span>
+                            <span class="text-white font-medium text-sm">Bắt buộc tôn trọng luật RP, không toxic, không chửi tục quá mức.</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <main id="content-pd" class="tab-content hidden">
+            <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                <i class="fa-solid fa-shield-halved text-blue-500"></i> BỘ LUẬT CẢNH SÁT INFINITY
+            </h2>
+
+            <div class="space-y-6">
+                <!-- Quy định chung -->
+                <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-blue-400 mb-4 border-b border-dark-border pb-2">I. QUY ĐỊNH CHUNG</h3>
+                    <p class="text-slate-300 mb-3">Cảnh sát phải nhập vai nghiêm túc, không làm trò, không phá tình huống. Mọi hành động phải có lý do hợp lý trong vai.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-red-500/10 border border-red-500/20 p-4 rounded-lg">
+                            <h4 class="text-red-400 font-bold mb-2"><i class="fa-solid fa-ban"></i> Không được:</h4>
+                            <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+                                <li>Ép người khác theo ý mình một cách vô lý</li>
+                                <li>Sử dụng thông tin ngoài game</li>
+                                <li>Làm sai thực tế (ví dụ: tông xe vô tội vạ, bắt người không lý do)</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-500/10 border border-blue-500/20 p-4 rounded-lg">
+                            <h4 class="text-blue-400 font-bold mb-2"><i class="fa-solid fa-check-double"></i> Luôn ưu tiên:</h4>
+                            <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+                                <li>Tính mạng người dân</li>
+                                <li>An toàn đồng đội</li>
+                                <li>Xử lý đúng quy trình</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Tuần Tra & Dừng xe -->
+                    <div class="lg:col-span-1 space-y-6">
+                        <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6">
+                            <h3 class="text-xl font-bold text-blue-400 mb-4 border-b border-dark-border pb-2">II. TUẦN TRA</h3>
+                            <ul class="space-y-2 text-slate-300 text-sm">
+                                <li><span class="text-white font-semibold">1. Khi tuần tra phải:</span> Mặc đúng trang phục, Mang đủ trang bị.</li>
+                                <li><span class="text-white font-semibold">2.</span> Không được tự ý bỏ ca.</li>
+                                <li><span class="text-white font-semibold">3.</span> Không đi tuần một mình nếu là học viên.</li>
+                                <li><span class="text-white font-semibold">4.</span> Không AFK khi đang tuần.</li>
+                            </ul>
+                        </div>
+
+                        <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6">
+                            <h3 class="text-xl font-bold text-blue-400 mb-4 border-b border-dark-border pb-2">IV & V. BẮT GIỮ / KHÁM NGƯỜI</h3>
+                            <ul class="space-y-2 text-slate-300 text-sm">
+                                <li><span class="text-white font-semibold">Chỉ bắt/khám khi:</span> Có hành vi phạm pháp, chứng cứ hoặc lý do rõ ràng.</li>
+                                <li><span class="text-white font-semibold">Quy trình:</span> Báo lý do -> Đọc quyền -> Còng tay -> Khám -> Đưa về trụ sở. Phải thông báo trước khi khám.</li>
+                                <li class="text-red-400"><i class="fa-solid fa-xmark"></i> Không sử dụng [Phím X] để huỷ hộ tống.</li>
+                                <li class="text-red-400"><i class="fa-solid fa-xmark"></i> Không bắt người vô cớ, không bỏ qua bước nhập vai, không tự ý lấy đồ chưa RP.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Dừng xe & Sử dụng vũ lực -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6">
+                            <h3 class="text-xl font-bold text-blue-400 mb-4 border-b border-dark-border pb-2">III. DỪNG XE KIỂM TRA</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-300">
+                                <div>
+                                    <p class="font-semibold text-white mb-1">Chỉ dừng xe khi:</p>
+                                    <ul class="list-disc list-inside mb-3">
+                                        <li>Vi phạm luật giao thông</li>
+                                        <li>Có dấu hiệu khả nghi</li>
+                                        <li>Có lệnh kiểm tra</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-white mb-1">Quy trình:</p>
+                                    <ul class="list-decimal list-inside mb-3">
+                                        <li>Bật tín hiệu dừng xe</li>
+                                        <li>Thông báo vị trí</li>
+                                        <li>Tiếp cận an toàn</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="bg-slate-800 p-3 rounded text-center italic text-blue-300 border border-slate-700">
+                                “Chào anh/chị, mời anh/chị xuất trình giấy tờ.”
+                            </div>
+                            <p class="mt-3 text-sm text-red-400"><i class="fa-solid fa-xmark"></i> Không được chĩa súng khi chưa cần thiết hoặc thô lỗ với người dân.</p>
+                        </div>
+
+                        <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6">
+                            <h3 class="text-xl font-bold text-blue-400 mb-4 border-b border-dark-border pb-2">VII. TRUY ĐUỔI</h3>
+                            <ul class="space-y-2 text-slate-300 text-sm mb-4">
+                                <li><span class="text-white font-semibold">1.</span> Phải báo liên tục: Hướng đi, Loại xe.</li>
+                                <li><span class="text-white font-semibold">2.</span> <span class="text-red-400">Không được:</span> Đâm xe vô tội vạ, Cố tình phá xe người khác.</li>
+                                <li><span class="text-white font-semibold">3.</span> Chỉ được chặn xe khi hợp lý. <span class="text-white font-semibold">4.</span> Không được nổ súng khi đang truy đuổi (trừ khi bị tấn công).</li>
+                            </ul>
+                            
+                            <h4 class="font-bold text-white mb-2">Quy tắc Còi ÁP DỤNG PHƯƠNG TIỆN 4 BÁNH (Trừ xe lăn):</h4>
+                            <div class="space-y-3">
+                                <div class="bg-blue-900/20 border-l-4 border-blue-500 p-3 rounded">
+                                    <span class="font-bold text-blue-400">Còi 1 (2 phút đầu):</span> Giữ tầm nhìn đảm bảo thông tin để truy đuổi.
+                                </div>
+                                <div class="bg-yellow-900/20 border-l-4 border-yellow-500 p-3 rounded">
+                                    <span class="font-bold text-yellow-400">Còi 2 (2 phút tiếp theo):</span> Được phép chặn đường bay. Nếu đối tượng tông các xe khác để trốn thoát, được triệt hạ ngay lập tức.
+                                </div>
+                                <div class="bg-red-900/20 border-l-4 border-red-500 p-3 rounded">
+                                    <span class="font-bold text-red-400">Còi 3 (2 phút tiếp theo):</span> Được phép chặn đầu xe, ép xe tạt đầu, sử dụng pit maneuver. Hết 2 phút còi 3, được phép triệt hạ phương tiện bằng mọi cách (bắn lốp xe).
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-3"><span class="text-white font-bold">Lưu ý mất dấu:</span> Tìm thấy trong thời gian truy vết tính như có còi và bắt đầu từ phút thứ 6 (quyền triệt hạ). Sau thời gian truy vết đến hết 20p sẽ truy đuổi lại từ còi 1.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Taser & Các mục khác -->
+                <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-blue-400 mb-4 border-b border-dark-border pb-2">QUY TẮC SỬ DỤNG VŨ LỰC & TASER</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <p class="text-white font-semibold mb-2">Sử dụng Taser để khống chế khi:</p>
+                            <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+                                <li>Đã ra lệnh dừng nhiều lần (thường 2-3 lần).</li>
+                                <li>Đối tượng cố tình bỏ chạy hoặc chống đối.</li>
+                                <li>Phải có roleplay rõ ràng (hô "dừng lại", "cảnh sát đây").</li>
+                                <li>Phải có lý do hợp lý (nghi phạm phạm tội).</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="text-red-400 font-semibold mb-2"><i class="fa-solid fa-ban"></i> Cấm tuyệt đối:</p>
+                            <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+                                <li>Đánh người không chống trả / không có nguy hiểm.</li>
+                                <li>Lạm dụng Taser (vừa thấy chạy là bắn ngay).</li>
+                                <li>Taser người chỉ chạy vì sợ (tránh fail RP).</li>
+                                <li>Dùng sai có thể bị coi là Powergaming / Abuse force.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lỗi Vi Phạm -->
+                <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-blue-400 mb-6 border-b border-dark-border pb-2 text-center">XII. CÁC LỖI VI PHẠM & MỨC PHẠT</h3>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Hành Chính -->
+                        <div>
+                            <h4 class="text-lg font-bold text-white mb-4 bg-slate-800 py-2 px-4 rounded shadow-md border-l-4 border-green-500">I. Vi Phạm Hành Chính</h4>
+                            <ul class="space-y-2 text-sm text-slate-300">
+                                <li class="flex justify-between items-center bg-slate-800/30 p-2 rounded"><span>Phá hoại tài sản</span> <span class="text-green-400 font-bold">$5.000 + bồi thường</span></li>
+                                <li class="flex justify-between items-center bg-slate-800/50 p-2 rounded"><span>Nợ xấu (trên 1 hóa đơn)</span> <span class="text-green-400 font-bold">$1.000 / hóa đơn</span></li>
+                                <li class="flex justify-between items-center bg-slate-800/30 p-2 rounded"><span>Nhập cư trái phép / Tụ tập</span> <span class="text-green-400 font-bold">$5.000</span></li>
+                                <li class="flex justify-between items-center bg-slate-800/50 p-2 rounded"><span>Không / Giao xe người không bằng</span> <span class="text-green-400 font-bold">$5.000</span></li>
+                                <li class="flex justify-between items-center bg-slate-800/30 p-2 rounded"><span>Sai làn đường (2 bánh)</span> <span class="text-green-400 font-bold">$3.000 (-1đ)</span></li>
+                                <li class="flex justify-between items-center bg-slate-800/50 p-2 rounded"><span>Sai làn đường (4 bánh)</span> <span class="text-green-400 font-bold">$6.000 (-1đ)</span></li>
+                                <li class="flex justify-between items-center bg-slate-800/30 p-2 rounded"><span>Quá tốc độ (2 bánh)</span> <span class="text-green-400 font-bold">$5.000 (-1đ)</span></li>
+                                <li class="flex justify-between items-center bg-slate-800/50 p-2 rounded"><span>Quá tốc độ (4 bánh)</span> <span class="text-green-400 font-bold">$8.000 (-1đ)</span></li>
+                                <li class="flex justify-between items-center bg-slate-800/30 p-2 rounded"><span>Không mũ BH / Dây an toàn</span> <span class="text-green-400 font-bold">$1.000 - $4.000</span></li>
+                                <li class="flex justify-between items-center bg-slate-800/50 p-2 rounded"><span>Gây tai nạn bỏ trốn</span> <span class="text-red-400 font-bold">$5.000 + tước bằng v.v</span></li>
+                                <li class="flex justify-between items-center bg-slate-800/30 p-2 rounded"><span>Đỗ xe sai quy định (2b / 4b)</span> <span class="text-green-400 font-bold">$2.000 / $4.000</span></li>
+                                <li class="flex justify-between items-center bg-slate-800/50 p-2 rounded"><span>Không chấp hành hiệu lệnh</span> <span class="text-green-400 font-bold">$3.000</span></li>
+                                <li class="flex justify-between items-center bg-slate-800/30 p-2 rounded"><span>Chống đối người thi hành CV</span> <span class="text-green-400 font-bold">$5.000 - $8.000</span></li>
+                                <li class="flex justify-between items-center bg-slate-800/50 p-2 rounded"><span>Gây rối trật tự công cộng</span> <span class="text-green-400 font-bold">$3.000 - $5.000</span></li>
+                                <li class="flex justify-between items-center bg-slate-800/30 p-2 rounded"><span>Cố ý gây thương tích</span> <span class="text-green-400 font-bold">$5.000 - $8.000 + bồi thường</span></li>
+                                <li class="bg-slate-800/50 p-2 rounded mt-2 text-xs">
+                                    <span class="text-white">Tàng trữ:</span> Lockpick/Tiền bẩn ($1.000/1), Hòm thư/Xi măng ($2.000/1)
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Hình Sự -->
+                        <div>
+                            <h4 class="text-lg font-bold text-white mb-4 bg-slate-800 py-2 px-4 rounded shadow-md border-l-4 border-red-500">II. Vi Phạm Hình Sự</h4>
+                            <ul class="space-y-2 text-sm text-slate-300">
+                                <li class="flex justify-between items-center bg-red-900/10 p-2 rounded"><span>Trộm chó / xi măng / nhà</span> <span class="text-red-400 font-bold">$15.000 + 20p tù</span></li>
+                                <li class="flex justify-between items-center bg-red-900/20 p-2 rounded"><span>Trộm hòm thư</span> <span class="text-red-400 font-bold">$10.000 + 20p tù</span></li>
+                                <li class="flex justify-between items-center bg-red-900/10 p-2 rounded"><span>Rã xe</span> <span class="text-red-400 font-bold">$10.000 + 15p tù</span></li>
+                                <li class="flex justify-between items-center bg-red-900/20 p-2 rounded"><span>Kích động bạo loạn</span> <span class="text-red-400 font-bold">$10.000 + 20p tù</span></li>
+                                <li class="flex justify-between items-center bg-red-900/10 p-2 rounded"><span>Tham gia bạo loạn (≥5 ng)</span> <span class="text-red-400 font-bold">$8.000 + 10p tù</span></li>
+                                <li class="flex justify-between items-center bg-red-900/20 p-2 rounded"><span>Tống tiền (đơn lẻ)</span> <span class="text-red-400 font-bold">$7.000 + 25p tù</span></li>
+                                <li class="flex justify-between items-center bg-red-900/10 p-2 rounded"><span>Tống tiền (tổ chức)</span> <span class="text-red-400 font-bold">$10.000/ng + 30p tù</span></li>
+                                <li class="flex justify-between items-center bg-red-900/20 p-2 rounded"><span>Giết / Cố ý giết người</span> <span class="text-red-400 font-bold">$15-20k + 30p tù</span></li>
+                                <li class="flex justify-between items-center bg-red-900/10 p-2 rounded"><span>Đá gà trái phép</span> <span class="text-red-400 font-bold">$8k-10k + 20p tù</span></li>
+                                <li class="flex justify-between items-center bg-red-900/20 p-2 rounded"><span>Mua bán tàng trữ chất cấm</span> <span class="text-red-400 font-bold">$20.000 + 30p tù</span></li>
+                                <li class="bg-red-900/30 p-2 rounded mt-2">
+                                    <span class="text-white block mb-1 font-semibold">Chiếm Đảo:</span>
+                                    <span class="text-red-300 text-xs block">Cấp 1: $10.000 + 20p | Cấp 2: $15.000 + 20p | Cấp 3: $20.000 + 20p</span>
+                                </li>
+                            </ul>
+                            
+                            <h4 class="text-lg font-bold text-white mt-6 mb-2 bg-slate-800 py-2 px-4 rounded shadow-md border-l-4 border-yellow-500">III. Tiền Án</h4>
+                            <div class="bg-yellow-900/20 p-3 rounded text-sm text-yellow-300 border border-yellow-500/30">
+                                Cứ mỗi tiền án tăng thêm <span class="font-bold text-white">$2.000</span> và <span class="font-bold text-white">5 tháng tù</span>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- XIII & XIV -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-blue-400 mb-4 border-b border-dark-border pb-2">XIII. QUY ĐỊNH MẶT NẠ - HÓA TRANG</h3>
+                        <ul class="space-y-2 text-slate-300 text-sm">
+                            <li><span class="text-red-400 font-semibold">Cấm đeo mặt nạ:</span> Khu công cộng (garage, BV, TTC), nơi đông người, khu nhạy cảm.</li>
+                            <li><span class="text-green-400 font-semibold">Cho phép:</span> Tham gia sự kiện, làm nhiệm vụ hợp pháp.</li>
+                            <li><span class="text-white font-semibold">Thay đồ:</span> Chỉ đổi trang phục sau 30 phút kể từ khi phạm tội. Nếu chưa qua 30p, PD vẫn có quyền truy bắt.</li>
+                            <li><span class="text-white font-semibold">Quyền PD:</span> Được yêu cầu tháo mặt nạ, xuất trình giấy tờ. Phải ghi hình (bodycam). Được tịch thu đồ bẩn nếu có.</li>
+                            <li class="bg-slate-800 p-2 rounded mt-2 border border-slate-700">
+                                <span class="block text-xs font-bold text-slate-400">MỨC PHẠT:</span>
+                                Lần 1: $2.000 - $5.000.<br>
+                                Tái phạm: $5.000 - $7.000 + 5-10p giam.<br>
+                                Chống đối: Tối đa $15.000 + 10-20p giam.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-blue-400 mb-4 border-b border-dark-border pb-2">XIV. QUY ĐỊNH PHƯƠNG TIỆN (TRỘM)</h3>
+                        <ul class="space-y-3 text-slate-300 text-sm">
+                            <li class="border-l-2 border-slate-600 pl-3">
+                                <span class="text-white font-semibold block">Xi măng / Hòm thư / Trộm nhà:</span>
+                                Trộm bằng xe 4 bánh (bắt buộc) và 1 xe backup.
+                            </li>
+                            <li class="border-l-2 border-slate-600 pl-3">
+                                <span class="text-white font-semibold block">Trộm chó:</span>
+                                Trộm bằng xe 2 bánh (bắt buộc) và 1 xe backup 2 bánh (bắt buộc).
+                            </li>
+                            <li class="bg-red-500/10 p-2 rounded mt-2 text-red-400 text-xs font-semibold">
+                                LƯU Ý CHUNG: Xe backup không được tông húc xe PD, chỉ được hỗ trợ xe trộm bỏ trốn.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-red-900/30 border border-red-500 p-4 rounded-xl text-center shadow-[0_0_15px_rgba(220,38,38,0.1)]">
+                    <h3 class="text-lg font-bold text-white mb-2">NGUYÊN TẮC QUAN TRỌNG NHẤT CỦA PD</h3>
+                    <p class="text-red-300 font-medium">Không phải lúc nào cũng bắt người → phải nhập vai.<br>
+                    Không phải lúc nào cũng bắn → phải suy nghĩ.<br>
+                    Không phải là “cảnh sát game” → phải giống đời thật.</p>
+                    <p class="mt-2 text-xs text-slate-400 uppercase tracking-widest">Tham nhũng (nhận tiền bỏ qua tội) = Phạt $10.000 / Đuổi khỏi lực lượng</p>
+                </div>
+            </div>
+        </main>
+
+        <main id="content-ems" class="tab-content hidden">
+            <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                <i class="fa-solid fa-truck-medical text-red-500"></i> LUẬT EMS – BỆNH VIỆN INFINITY CITY
+            </h2>
+
+            <div class="space-y-6">
+                <!-- Quy định chung -->
+                <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-red-400 mb-4 border-b border-dark-border pb-2">I. QUY ĐỊNH CHUNG</h3>
+                    <ul class="space-y-2 text-slate-300 text-sm md:text-base">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-notes-medical mt-1 text-red-400"></i> EMS là lực lượng trung lập, không tham gia phe phái, không thiên vị tổ chức nào.</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-notes-medical mt-1 text-red-400"></i> Luôn đặt tính mạng người dân lên hàng đầu.</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-notes-medical mt-1 text-red-400"></i> Nghiêm cấm lạm dụng quyền hạn, chức vụ để trục lợi cá nhân.</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-notes-medical mt-1 text-red-400"></i> Không mang vũ khí khi làm nhiệm vụ (trừ khi được cấp phép đặc biệt theo luật thành phố).</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-notes-medical mt-1 text-red-400"></i> Phải tuân thủ luật thành phố và nội quy bệnh viện.</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-notes-medical mt-1 text-red-400"></i> Không đậu xe quanh bệnh viện sai quy định.</li>
+                    </ul>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Quy Tắc RP -->
+                    <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-red-400 mb-4 border-b border-dark-border pb-2">II. QUY TẮC RP (ROLEPLAY)</h3>
+                        <ul class="space-y-3 text-slate-300 text-sm">
+                            <li><span class="text-white font-semibold">Không hồi sinh (revive)</span> người khi chưa RP sơ cứu đầy đủ.</li>
+                            <li><span class="text-white font-semibold">Không “combat medic”</span> (vừa chữa trị vừa tham gia giao tranh).</li>
+                            <li><span class="text-white font-semibold">Không lợi dụng</span> việc cứu người để lấy thông tin cho tổ chức khác.</li>
+                            <li><span class="text-white font-semibold">Bảo mật y tế:</span> Không tiết lộ tình trạng bệnh nhân nếu chưa được phép.</li>
+                            <li><span class="text-white font-semibold">Tại hiện trường giao tranh:</span> Phải đợi lực lượng chức năng đảm bảo an toàn mới được vào.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Quy Trình -->
+                    <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-red-400 mb-4 border-b border-dark-border pb-2">III. QUY TRÌNH CẤP CỨU CƠ BẢN</h3>
+                        <ul class="list-decimal list-inside space-y-2 text-slate-300 text-sm font-medium">
+                            <li>Tiếp nhận cuộc gọi.</li>
+                            <li>Xác nhận địa điểm – tình trạng nạn nhân.</li>
+                            <li>Di chuyển đến hiện trường bằng xe chuyên dụng.</li>
+                            <li>Đánh giá tình trạng bệnh nhân (mạch, huyết áp, vết thương…).</li>
+                            <li>Sơ cứu tại chỗ hoặc vận chuyển về bệnh viện.</li>
+                            <li>Hoàn tất hồ sơ bệnh án.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Tác Phong -->
+                    <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-red-400 mb-4 border-b border-dark-border pb-2">IV. TÁC PHONG & KỶ LUẬT</h3>
+                        <ul class="space-y-2 text-slate-300 text-sm">
+                            <li>Luôn mặc đồng phục khi làm nhiệm vụ.</li>
+                            <li>Giữ thái độ chuyên nghiệp, không toxic, không gây gổ.</li>
+                            <li>Không AFK khi đang trực.</li>
+                            <li>Phải có mặt đầy đủ trong các buổi họp & đào tạo.</li>
+                            <li class="bg-red-500/20 p-2 rounded text-red-300 font-semibold border border-red-500/30 mt-2">
+                                Tự ý nghỉ việc quá 3 ngày không báo cáo sẽ bị xử lý kỷ luật.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Xử Phạt -->
+                    <div class="rule-card bg-dark-card border border-dark-border rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-red-400 mb-4 border-b border-dark-border pb-2">V. XỬ PHẠT</h3>
+                        <ul class="space-y-3 text-slate-300 text-sm">
+                            <li class="flex justify-between border-b border-slate-700 pb-1">
+                                <span>Vi phạm nhẹ:</span> <span class="text-yellow-400">Nhắc nhở / Cảnh cáo</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-700 pb-1">
+                                <span>Vi phạm trung bình:</span> <span class="text-orange-400">Đình chỉ 1–3 ngày</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>Vi phạm nghiêm trọng:</span> <span class="text-red-400 font-bold">Sa thải + Blacklist</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 border-l-4 border-red-500 p-6 rounded-r-xl shadow-md">
+                    <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-red-500"></i> QUY TẮC QUAN TRỌNG NHẤT</h3>
+                    <p class="text-slate-300 text-lg">EMS là lực lượng cứu người, không phải lực lượng chiến đấu. Mọi hành vi làm ảnh hưởng hình ảnh ngành y sẽ bị xử lý nghiêm.</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-16 text-center text-slate-500 text-sm pb-8 border-t border-dark-border pt-8">
+            <p>&copy; 2026 Infinity City Roleplay. Đọc kĩ luật lệ để có trải nghiệm tốt nhất.</p>
+            <p class="mt-1">Ban Quản Trị có quyền thay đổi luật mà không cần báo trước.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            const tabs = ['city', 'combat', 'pd', 'ems'];
+            const activeClasses = ['bg-brand', 'text-dark-bg', 'shadow-[0_0_15px_rgba(234,179,8,0.4)]', 'hover:bg-yellow-400'];
+            const inactiveClasses = ['bg-dark-card', 'border', 'border-dark-border', 'text-slate-300', 'hover:text-white', 'hover:border-brand'];
+
+            tabs.forEach(t => {
+                const content = document.getElementById('content-' + t);
+                const btn = document.getElementById('btn-' + t);
+                
+                if (!content || !btn) return;
+
+                // Cấu hình màu hover riêng cho từng nút khi ở trạng thái inactive
+                let currentInactive = [...inactiveClasses];
+                if (t === 'pd') currentInactive[5] = 'hover:border-blue-500';
+                if (t === 'ems') currentInactive[5] = 'hover:border-red-500';
+
+                if (t === tabId) {
+                    content.classList.remove('hidden');
+                    // Reset all possible hover borders
+                    btn.classList.remove(...inactiveClasses, 'hover:border-blue-500', 'hover:border-red-500');
+                    btn.classList.add(...activeClasses);
+                } else {
+                    content.classList.add('hidden');
+                    btn.classList.remove(...activeClasses);
+                    btn.classList.add(...currentInactive);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
